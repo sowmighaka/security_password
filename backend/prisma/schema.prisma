@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// ─── Users ────────────────────────────────────────────────────────────
+model User {
+  id                      String    @id @default(uuid())
+  fullName                String?
+  email                   String    @unique
+  username                String?   @unique
+  mobileNumber            String?
+  passwordHash            String
+  masterKeySalt           String
+  masterKeyEncrypted      String
+  rsaPublicKey            String
+  rsaPrivateKeyEncrypted  String
+  mfaSecret               String?
+  mfaEnabled              Boolean   @default(false)
+  securityQuestion        String?
+  securityAnswerHash      String?
+  profilePicture          String?
+  securityScore           Int       @default(100)
+
+  // Enterprise / Role
+  department              String?
+  role                    String    @default("USER") // ADMIN, MANAGER, USER
+  accessLevel             String    @default("STANDARD")
+
+  // Session tracking
+  lastLoginAt             DateTime?
+  failedLoginCount        Int       @default(0)
+  isLocked                Boolean   @default(false)
+
+  // Theme preference
+  theme                   String    @default("dark") // dark, light
+
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  vaultItems     VaultItem[]
+  sharesReceived PasswordShare[] @relation("ShareReceiver")
+  sharesSent     PasswordShare[] @relation("ShareSender")
+  auditLogs      AuditLog[]
+  loginHistory   LoginHistory[]
+}
+
+// ─── Categories ───────────────────────────────────────────────────────
+model Category {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  icon      String?  @default("folder")
+  color     String?  @default("#3B82F6")
+  createdAt DateTime @default(now())
+
+  vaultItems VaultItem[]
+
+  @@unique([userId, name])
+}
+
+// ─── Folders ──────────────────────────────────────────────────────────
+model Folder {
+  id            String   @id @default(uuid())
+  userId        String
+  nameEncrypted String
+  createdAt     DateTime @default(now())
+
+  vaultItems VaultItem[]
+}
+
+// ─── Vault Items (Passwords / Notes / Cards / API Keys) ───────────────
+model VaultItem {
+  id                 String    @id @default(uuid())
+  userId             String
+  folderId           String?
+  categoryId         String?
+  type               String    // LOGIN, NOTE, CARD, API_KEY
+  titleEncrypted     String
+  usernameEncrypted  String?
+  passwordEncrypted  String?
+  notesEncrypted     String?
+  dataEncrypted      String?   // JSON blob for extra fields
+  url                String?
+  tags               String?   // Comma-separated tags
+  isFavorite         Boolean   @default(false)
+  expiryDate         DateTime?
+  passwordStrength   String?   // WEAK, FAIR, GOOD, STRONG
+  lastModified       DateTime  @default(now())
+  createdAt          DateTime  @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folder   Folder?   @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  category Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  shares   PasswordShare[]
+}
+
+// ─── Password Sharing ─────────────────────────────────────────────────
+model PasswordShare {
+  id              String    @id @default(uuid())
+  itemId          String
+  senderId        String
+  receiverId      String
+  permissionType  String    // VIEW, EDIT, FULL
+  expiresAt       DateTime?
+  createdAt       DateTime  @default(now())
+
+  item     VaultItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  sender   User      @relation("ShareSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User      @relation("ShareReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+}
+
+// ─── Audit Logs ───────────────────────────────────────────────────────
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String
+  action      String   // LOGIN, LOGOUT, CREATE_ITEM, DELETE_ITEM, UPDATE_ITEM, SHARE_ITEM, CHANGE_PASSWORD, etc.
+  resource    String?  // e.g. "VaultItem:uuid", "User:uuid"
+  details     String?  // JSON string with extra info
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Login History ────────────────────────────────────────────────────
+model LoginHistory {
+  id        String   @id @default(uuid())
+  userId    String
+  success   Boolean
+  ipAddress String?
+  userAgent String?
+  location  String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Security Reports ─────────────────────────────────────────────────
+model SecurityReport {
+  id                  String   @id @default(uuid())
+  userId              String
+  totalPasswords      Int      @default(0)
+  weakPasswords       Int      @default(0)
+  strongPasswords     Int      @default(0)
+  reusedPasswords     Int      @default(0)
+  expiredPasswords    Int      @default(0)
+  securityScore       Int      @default(100)
+  breachesDetected    Int      @default(0)
+  recommendations     String?  // JSON array of recommendation strings
+  generatedAt         DateTime @default(now())
+}

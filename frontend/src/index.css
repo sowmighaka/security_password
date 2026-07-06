@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────── */
+@theme {
+  /* Cyber palette */
+  --color-cyber-dark: #0B0F19;
+  --color-cyber-darker: #060912;
+  --color-cyber-surface: #111827;
+  --color-cyber-surface-alt: #1A2332;
+  --color-cyber-primary: #00D084;
+  --color-cyber-primary-light: #34E89E;
+  --color-cyber-secondary: #3B82F6;
+  --color-cyber-secondary-light: #60A5FA;
+  --color-cyber-danger: #EF4444;
+  --color-cyber-danger-light: #F87171;
+  --color-cyber-warning: #F59E0B;
+  --color-cyber-warning-light: #FBBF24;
+  --color-cyber-purple: #8B5CF6;
+  --color-cyber-cyan: #06B6D4;
+  --color-cyber-pink: #EC4899;
+
+  /* Light palette */
+  --color-light-bg: #F8FAFC;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-alt: #F1F5F9;
+  --color-light-border: #E2E8F0;
+  --color-light-text: #0F172A;
+  --color-light-text-secondary: #475569;
+  --color-light-text-muted: #94A3B8;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cyber-dark);
+  color: #F1F5F9;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+::selection {
+  background: rgba(0, 208, 132, 0.3);
+  color: white;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────── */
+@layer utilities {
+  .glass-panel {
+    background-color: rgba(17, 24, 39, 0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.2),
+      0 2px 4px -2px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-panel-elevated {
+    background-color: rgba(17, 24, 39, 0.85);
+    backdrop-filter: blur(24px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.3),
+      0 8px 10px -6px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .cyber-glow {
+    box-shadow: 0 0 20px rgba(0, 208, 132, 0.15), 0 0 60px rgba(0, 208, 132, 0.05);
+  }
+
+  .cyber-glow-strong {
+    box-shadow: 0 0 30px rgba(0, 208, 132, 0.25), 0 0 80px rgba(0, 208, 132, 0.1);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #00D084, #34E89E, #3B82F6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-danger {
+    background: linear-gradient(135deg, #EF4444, #F87171);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cyber-border {
+    border: 1px solid rgba(0, 208, 132, 0.2);
+  }
+
+  .cyber-input {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    color: white;
+    transition: all 0.2s ease;
+  }
+
+  .cyber-input::placeholder {
+    color: #4B5563;
+  }
+
+  .cyber-input:focus {
+    outline: none;
+    border-color: var(--color-cyber-primary);
+    box-shadow: 0 0 0 3px rgba(0, 208, 132, 0.1), 0 0 0 1px rgba(0, 208, 132, 0.3);
+  }
+
+  .cyber-btn-primary {
+    background: linear-gradient(135deg, var(--color-cyber-primary), #10B981);
+    color: #000;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 20px rgba(0, 208, 132, 0.2);
+  }
+
+  .cyber-btn-primary:hover {
+    box-shadow: 0 0 30px rgba(0, 208, 132, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .cyber-btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  /* Grid pattern background */
+  .cyber-grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 208, 132, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 208, 132, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 208, 132, 0.15); }
+  50% { box-shadow: 0 0 40px rgba(0, 208, 132, 0.3); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ─── Accent Color for range inputs ─────────────────────────────────── */
+input[type="range"] {
+  accent-color: #00D084;
+}
+
+input[type="checkbox"] {
+  accent-color: #00D084;
+}
+
+/* ─── Focus-visible for accessibility ────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid rgba(0, 208, 132, 0.5);
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(0, 208, 132, 0.5);
+  outline-offset: 2px;
+}
+
+/* ─── Table styling ──────────────────────────────────────────────────── */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* ─── Monospace font utility ──────────────────────────────────────────── */
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LIGHT THEME
+   ═══════════════════════════════════════════════════════════════════════ */
+.light-theme {
+  color-scheme: light;
+}
+
+.light-theme body,
+.light-theme {
+  background-color: var(--color-light-bg);
+  color: var(--color-light-text);
+}
+
+.light-theme ::selection {
+  background: rgba(0, 208, 132, 0.2);
+  color: #0F172A;
+}
+
+/* Scrollbar - light */
+.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Glass panels - light */
+.light-theme .glass-panel {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.light-theme .glass-panel-elevated {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.08),
+    0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+/* Backgrounds - light */
+.light-theme .bg-cyber-dark {
+  background-color: var(--color-light-bg) !important;
+}
+
+.light-theme .bg-cyber-surface {
+  background-color: var(--color-light-surface) !important;
+}
+
+.light-theme .bg-black\/40,
+.light-theme .bg-black\/50,
+.light-theme .bg-black\/30 {
+  background-color: rgba(241, 245, 249, 0.8) !important;
+}
+
+/* Text colors - light */
+.light-theme .text-white {
+  color: var(--color-light-text) !important;
+}
+
+.light-theme .text-gray-300 {
+  color: var(--color-light-text-secondary) !important;
+}
+
+.light-theme .text-gray-400 {
+  color: var(--color-light-text-secondary) !important;
+}
+
+.light-theme .text-gray-500 {
+  color: var(--color-light-text-muted) !important;
+}
+
+.light-theme .text-gray-600 {
+  color: #94A3B8 !important;
+}
+
+/* Borders - light */
+.light-theme .border-white\/5,
+.light-theme .border-white\/10,
+.light-theme .border-white\/20 {
+  border-color: var(--color-light-border) !important;
+}
+
+/* Input styling - light */
+.light-theme input,
+.light-theme textarea,
+.light-theme select {
+  background-color: var(--color-light-surface) !important;
+  border-color: var(--color-light-border) !important;
+  color: var(--color-light-text) !important;
+}
+
+.light-theme input::placeholder,
+.light-theme textarea::placeholder {
+  color: var(--color-light-text-muted) !important;
+}
+
+.light-theme input:focus,
+.light-theme textarea:focus,
+.light-theme select:focus {
+  border-color: var(--color-cyber-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 208, 132, 0.1) !important;
+}
+
+/* Sidebar - light */
+.light-theme .w-64.glass-panel {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-right-color: var(--color-light-border) !important;
+}
+
+/* Header - light */
+.light-theme .backdrop-blur-xl.bg-cyber-dark\/80 {
+  background-color: rgba(248, 250, 252, 0.85) !important;
+}
+
+/* Table header - light */
+.light-theme .bg-black\/30 {
+  background-color: rgba(241, 245, 249, 0.9) !important;
+}
+
+/* Hover states - light */
+.light-theme .hover\:bg-white\/5:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.light-theme .hover\:bg-white\/10:hover {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Cards in light mode */
+.light-theme .bg-white\/5,
+.light-theme .bg-white\/10 {
+  background-color: rgba(241, 245, 249, 0.6) !important;
+}
+
+/* Cyber grid - light */
+.light-theme .cyber-grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 208, 132, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 208, 132, 0.04) 1px, transparent 1px);
+}
+
+/* ─── Button text stays black on gradient buttons ────────────────────── */
+.light-theme .bg-gradient-to-r.from-cyber-primary .text-black,
+.light-theme .cyber-btn-primary {
+  color: #000 !important;
+}
+
+/* Keep colored text as-is in light mode */
+.light-theme .text-cyber-primary { color: var(--color-cyber-primary) !important; }
+.light-theme .text-cyber-secondary { color: var(--color-cyber-secondary) !important; }
+.light-theme .text-cyber-danger { color: var(--color-cyber-danger) !important; }
+
+/* ─── Print ──────────────────────────────────────────────────────────── */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .glass-panel {
+    background: white !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+}
